@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỒ ÁN 1</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathquill/0.10.1/mathquill.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="header">
+        <span style="font-weight:bold; color:var(--primary); font-size: 18px;">HAMSO</span>
+        <div class="btn-group">
+            <button class="circle-btn btn-math" title="Thêm hàm số mới" onclick="App.addMath()">+</button>
+            <button class="circle-btn btn-text" title="Thêm ghi chú trên đồ thị" onclick="App.addTextBox()">T</button>
+        </div>
+    </div>
+    <div class="item-list" id="math-list"></div>
+</div>
+
+<div id="main-area">
+    <canvas id="graphCanvas"></canvas>
+</div>
+
+<div class="keyboard" id="kb">
+    <div class="kb-tabs">
+        <div class="tab active" onclick="switchTab(this, '123')">123</div>
+        <div class="tab" onclick="switchTab(this, 'fx')">f(x)</div>
+        <div style="margin-left:auto; padding:12px 20px; cursor:pointer; color:#666;" onclick="App.toggleKb(false)">✖ Đóng</div>
+    </div>
+    <div id="pane-123" class="grid">
+        <button class="key" onclick="K('x')">x</button><button class="key" onclick="K('y')">y</button>
+        <button class="key" onclick="C('\\pi')">π</button><button class="key" onclick="K('e')">e</button>
+        <button class="key gray" onclick="K('7')">7</button><button class="key gray" onclick="K('8')">8</button>
+        <button class="key gray" onclick="K('9')">9</button>
+        <button class="key" onclick="K('/')">÷</button><button class="key" onclick="K('*')">×</button>
+        <button class="key gray" onclick="back()">⌫</button>
+        
+        <button class="key" onclick="W('^2')">x²</button><button class="key" onclick="C('^')">xⁿ</button>
+        <button class="key" onclick="C('\\sqrt')">√</button><button class="key" onclick="K('|')">|x|</button>
+        <button class="key gray" onclick="K('4')">4</button><button class="key gray" onclick="K('5')">5</button>
+        <button class="key gray" onclick="K('6')">6</button>
+        <button class="key" onclick="K('+')">+</button><button class="key" onclick="K('-')">-</button>
+        <button class="key" onclick="K('=')">=</button>
+        
+        <button class="key" onclick="K('<')">&lt;</button><button class="key" onclick="K('>')">&gt;</button>
+        <button class="key" onclick="K('(')">(</button><button class="key" onclick="K(')')">)</button>
+        <button class="key gray" onclick="K('1')">1</button><button class="key gray" onclick="K('2')">2</button>
+        <button class="key gray" onclick="K('3')">3</button>
+        <button class="key gray" onclick="K('0')">0</button>
+        <button class="key gray" onclick="K('.')">.</button>
+        <button class="key blue" onclick="App.toggleKb(false)">XONG</button>
+    </div>
+    <div id="pane-fx" class="grid" style="display:none">
+        <button class="key" onclick="KF('sin')">sin()</button><button class="key" onclick="KF('cos')">cos()</button>
+        <button class="key" onclick="KF('tan')">tan()</button><button class="key" onclick="KF('ln')">ln()</button>
+    </div>
+</div>
+
+<div class="keyboard" id="numpad">
+    <div class="kb-tabs" style="justify-content: space-between; align-items: center; padding-left: 20px;">
+        <span style="font-weight: bold; color: var(--primary); font-size: 15px;">Nhập giá trị x</span>
+        <div style="padding:12px 20px; cursor:pointer; color:#666;" onclick="App.toggleNumpad(false)">✖ Đóng</div>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); max-width: 450px; margin: 0 auto; display: grid !important;">
+        <button class="key" onclick="N('7')">7</button><button class="key" onclick="N('8')">8</button>
+        <button class="key" onclick="N('9')">9</button><button class="key gray" onclick="NBack()">⌫</button>
+        <button class="key" onclick="N('4')">4</button><button class="key" onclick="N('5')">5</button>
+        <button class="key" onclick="N('6')">6</button><button class="key gray" style="font-size: 22px;" onclick="N('-')">-</button>
+        <button class="key" onclick="N('1')">1</button><button class="key" onclick="N('2')">2</button>
+        <button class="key" onclick="N('3')">3</button><button class="key gray" style="font-size: 20px;" onclick="N('.')">.</button>
+        <button class="key" style="grid-column: span 2" onclick="N('0')">0</button>
+        <button class="key gray" style="font-size: 20px;" onclick="N(',')">,</button>
+        <button class="key blue" onclick="App.toggleNumpad(false)">XONG</button>
+        
+    </div>
+</div>
+
+<script src="parser.js"></script>
+<script src="graph.js"></script>
+</body>
+</html>

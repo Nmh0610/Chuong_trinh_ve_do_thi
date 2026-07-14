@@ -1,0 +1,60 @@
+:root { 
+    --primary: #6a1b9a; 
+    --accent: #1a73e8; 
+    --text-color: #34a853; 
+    --border: #dadce0; 
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { display: flex; height: 100vh; overflow: hidden; background: #fff; }
+
+.sidebar { width: 360px; border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 100; background: #fff; box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
+.header { padding: 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; }
+.btn-group { display: flex; gap: 8px; }
+.circle-btn { width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: 0.2s; }
+.btn-math { background: var(--accent); }
+.btn-text { background: var(--text-color); font-weight: bold; font-size: 16px; }
+.circle-btn:hover { transform: scale(1.1); filter: brightness(1.1); }
+
+.item-list { flex-grow: 1; padding: 12px; overflow-y: auto; }
+.card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 15px; border-left: 4px solid var(--accent); transition: 0.2s; }
+.card.active { border-color: var(--accent); box-shadow: 0 2px 8px rgba(26,115,232,0.15); }
+.math-row { display: flex; align-items: center; gap: 8px; }
+
+.math-input { position: relative; flex-grow: 1; min-height: 40px; font-size: 1.2em; display: flex; align-items: center; background: #fff; padding: 2px 5px; border-bottom: 1px solid #eee; cursor: text;}
+.math-input::before { content: "Hãy nhập hàm số..."; position: absolute; left: 8px; color: #aaa; font-style: italic; font-size: 16px; pointer-events: none; opacity: 0; transition: opacity 0.1s; }
+.math-input.is-empty:not(:focus-within)::before { opacity: 1; }
+
+.color-well { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #ddd; cursor: pointer; position: relative; flex-shrink: 0; }
+.color-well input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.options-row { display: flex; gap: 15px; margin-top: 10px; font-size: 12px; color: #5f6368; align-items: center; }
+.options-row input[type="number"], .options-row select { padding: 3px; border: 1px solid #ccc; border-radius: 4px; outline: none; color: #333; }
+
+.calc-row { margin-top: 10px; display: flex; align-items: center; gap: 5px; font-size: 13px; color: #5f6368; background: #f8f9fa; padding: 6px 10px; border-radius: 6px; border: 1px solid #eee; }
+.calc-input { width: 50px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold; color: var(--accent); outline: none; padding: 4px; cursor: pointer; background: white; }
+.calc-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(26,115,232,0.2); }
+.calc-result { color: var(--accent); font-weight: bold; font-size: 14px; margin-left: 2px; }
+
+#main-area { flex-grow: 1; position: relative; overflow: hidden; background: #fff; cursor: crosshair; }
+#main-area:active { cursor: move; }
+canvas { display: block; width: 100%; height: 100%; }
+
+.textbox-wrapper { position: absolute; z-index: 900; cursor: move; transform-origin: center; transition: opacity 0.15s; }
+.powerpoint-textbox { min-width: 60px; min-height: 30px; font-size: 18px; outline: none; border: 1px solid transparent; background: transparent; white-space: nowrap; display: inline-block; color: #333; font-weight: 500; transition: background-color 0.1s, border-color 0.1s, box-shadow 0.1s; padding: 4px 10px; text-align: center; }
+.textbox-wrapper:hover .powerpoint-textbox { border: 1px dashed #aaa; background: rgba(255,255,255,0.6); }
+.powerpoint-textbox:focus { border: 1px solid var(--text-color) !important; background: white !important; cursor: text; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.powerpoint-textbox:empty:not(:focus):before { content: "Nhập chữ..."; color: #aaa; font-style: italic; }
+
+.delete-txt { position: absolute; top: -10px; right: -10px; width: 22px; height: 22px; background: #ff4444; color: white; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; cursor: pointer; border: 1px solid white; z-index: 901; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transform-origin: center; }
+.textbox-wrapper:hover .delete-txt { display: flex; }
+
+.keyboard { position: fixed; bottom: -450px; left: 360px; right: 0; background: #ecedef; border-top: 1px solid var(--border); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding-bottom: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+.keyboard.active { bottom: 0; }
+.kb-tabs { display: flex; background: #f8f9fa; border-bottom: 1px solid #ddd; }
+.tab { padding: 12px 25px; cursor: pointer; font-size: 14px; color: #5f6368; }
+.tab.active { color: var(--accent); border-bottom: 3px solid var(--accent); font-weight: bold; background: #fff; }
+.grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; padding: 12px 15px; }
+.key { background: #fff; border: 1px solid #bdc1c6; border-radius: 5px; padding: 15px 0; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.key:active { background: #e0e0e0; transform: translateY(1px); }
+.key.blue { background: var(--accent); color: white; border: none; font-weight: bold; }
+.key.gray { background: #f1f3f4; font-weight: bold; }
